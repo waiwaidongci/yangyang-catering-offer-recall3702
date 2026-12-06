@@ -1,0 +1,164 @@
+[
+  {
+    "action": "publish-carpool-menu",
+    "data": {
+      "menu_id": "cedar-vegan",
+      "revision": 1,
+      "supplier": "cedar",
+      "name": "Cedar vegan group box",
+      "districts": ["lake", "civic"],
+      "diets": ["vegan"],
+      "price_cents": 1800,
+      "start": "2026-12-01",
+      "end": "2026-12-31"
+    },
+    "expect": {
+      "menu_id": "cedar-vegan",
+      "active": true
+    }
+  },
+  {
+    "action": "publish-carpool-menu",
+    "data": {
+      "menu_id": "cedar-halal",
+      "revision": 1,
+      "supplier": "cedar",
+      "name": "Cedar halal group box",
+      "districts": ["lake"],
+      "diets": ["halal"],
+      "price_cents": 2000,
+      "start": "2026-12-01",
+      "end": "2026-12-31"
+    },
+    "expect": {
+      "menu_id": "cedar-halal"
+    }
+  },
+  {
+    "action": "publish-carpool-stock",
+    "data": {
+      "menu_id": "cedar-vegan",
+      "served_on": "2026-12-23",
+      "revision": 1,
+      "total": 50
+    },
+    "expect": {
+      "available": 50,
+      "used": 0
+    }
+  },
+  {
+    "action": "publish-carpool-stock",
+    "data": {
+      "menu_id": "cedar-halal",
+      "served_on": "2026-12-23",
+      "revision": 1,
+      "total": 30
+    },
+    "expect": {
+      "available": 30
+    }
+  },
+  {
+    "action": "publish-carpool-trip",
+    "data": {
+      "trip_id": "cedar-lake-20261223",
+      "supplier": "cedar",
+      "served_on": "2026-12-23",
+      "district": "lake",
+      "vehicle_fee_cents": 1000,
+      "revision": 1
+    },
+    "expect": {
+      "trip_id": "cedar-lake-20261223",
+      "locked_orders": 0,
+      "open_requests": 0
+    }
+  },
+  {
+    "action": "register-carpool-inquiry",
+    "data": {
+      "request_id": "order-001",
+      "trip_id": "cedar-lake-20261223",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "servings": 20,
+      "budget_cents": 40000,
+      "diets": ["vegan"]
+    },
+    "expect": {
+      "request_id": "order-001",
+      "status": "open"
+    }
+  },
+  {
+    "action": "register-carpool-inquiry",
+    "data": {
+      "request_id": "order-002",
+      "trip_id": "cedar-lake-20261223",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "servings": 20,
+      "budget_cents": 40000,
+      "diets": ["vegan"]
+    },
+    "expect": {
+      "request_id": "order-002",
+      "status": "open"
+    }
+  },
+  {
+    "action": "register-carpool-inquiry",
+    "data": {
+      "request_id": "order-003",
+      "trip_id": "cedar-lake-20261223",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "servings": 20,
+      "budget_cents": 40000,
+      "diets": ["vegan"]
+    },
+    "expect": {
+      "request_id": "order-003",
+      "status": "open"
+    }
+  },
+  {
+    "action": "recommend-carpool",
+    "data": {
+      "trip_id": "cedar-lake-20261223"
+    },
+    "expect": {
+      "boarded_count": 2,
+      "open_count": 3,
+      "locked_vehicle_cents": 0,
+      "remaining_vehicle_cents": 1000
+    }
+  },
+  {
+    "action": "read-carpool-trip",
+    "data": {
+      "trip_id": "cedar-lake-20261223"
+    },
+    "expect": {
+      "trip_id": "cedar-lake-20261223",
+      "locked_orders": 0,
+      "open_requests": 3
+    }
+  },
+  {
+    "action": "publish-carpool-trip",
+    "data": {
+      "trip_id": "cedar-lake-20261223",
+      "supplier": "cedar",
+      "served_on": "2026-12-23",
+      "district": "lake",
+      "vehicle_fee_cents": 1000,
+      "revision": 2
+    },
+    "expect": {
+      "revision": 2,
+      "vehicle_fee_cents": 1000
+    }
+  }
+]

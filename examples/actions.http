@@ -19,3 +19,48 @@ Content-Type: application/json
     "civic"
   ]
 }
+
+###
+
+POST {{base}}/v1/actions/publish-carpool-menu
+Content-Type: application/json
+
+{
+  "menu_id": "cedar-vegan",
+  "revision": 1,
+  "supplier": "cedar",
+  "name": "Cedar vegan group box",
+  "districts": [
+    "lake",
+    "civic"
+  ],
+  "diets": [
+    "vegan"
+  ],
+  "price_cents": 1800,
+  "start": "2026-12-01",
+  "end": "2026-12-31"
+}
+
+###
+
+POST {{base}}/v1/actions/publish-carpool-trip
+Content-Type: application/json
+
+{
+  "trip_id": "cedar-lake-20261223",
+  "supplier": "cedar",
+  "served_on": "2026-12-23",
+  "district": "lake",
+  "vehicle_fee_cents": 1000,
+  "revision": 1
+}
+
+###
+
+POST {{base}}/v1/actions/recommend-carpool
+Content-Type: application/json
+
+{
+  "trip_id": "cedar-lake-20261223"
+}
