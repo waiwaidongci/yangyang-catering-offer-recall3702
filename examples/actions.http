@@ -1,0 +1,21 @@
+@base = http://127.0.0.1:19406
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/publish-territory
+Content-Type: application/json
+
+{
+  "region": "harbor",
+  "revision": 1,
+  "districts": [
+    "lake",
+    "civic"
+  ]
+}

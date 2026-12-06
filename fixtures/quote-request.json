@@ -1,0 +1,9 @@
+{
+  "region": "harbor",
+  "district": "lake",
+  "served_on": "2026-12-23",
+  "ordered_on": "2026-12-20",
+  "servings": 60,
+  "budget_cents": 120000,
+  "diets": ["vegan"]
+}

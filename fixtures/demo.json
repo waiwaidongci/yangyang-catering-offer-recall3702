@@ -1,0 +1,266 @@
+[
+  {
+    "action": "publish-territory",
+    "data": {
+      "region": "harbor",
+      "revision": 1,
+      "districts": [
+        "lake",
+        "civic"
+      ]
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-offer",
+    "data": {
+      "offer_id": "cedar-boxes",
+      "revision": 1,
+      "supplier": "cedar",
+      "name": "Cedar training lunch",
+      "region": "harbor",
+      "districts": [
+        "lake",
+        "civic"
+      ],
+      "diets": [
+        "vegan"
+      ],
+      "price_cents": 1800,
+      "delivery_cents": 900,
+      "minimum": 20,
+      "maximum": 125,
+      "notice_days": 2,
+      "start": "2026-12-01",
+      "end": "2026-12-31"
+    },
+    "expect": {
+      "offer_id": "cedar-boxes",
+      "active": true
+    }
+  },
+  {
+    "action": "publish-capacity",
+    "data": {
+      "offer_id": "cedar-boxes",
+      "served_on": "2026-12-23",
+      "revision": 1,
+      "total": 90
+    },
+    "expect": {
+      "available": 90
+    }
+  },
+  {
+    "action": "recall-offers",
+    "data": {
+      "region": "harbor",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ]
+    },
+    "expect": {
+      "eligible_count": 1
+    }
+  },
+  {
+    "action": "hold-quote",
+    "data": {
+      "region": "harbor",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ],
+      "offer_id": "cedar-boxes",
+      "booking_id": "library-r01",
+      "expected_offer_revision": 1,
+      "expected_capacity_revision": 1
+    },
+    "expect": {
+      "status": "held",
+      "quote_cents": 108900
+    }
+  },
+  {
+    "action": "recall-offers",
+    "data": {
+      "region": "harbor",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ]
+    },
+    "expect": {
+      "eligible_count": 0,
+      "excluded_counts": {
+        "capacity-short": 1
+      }
+    }
+  },
+  {
+    "action": "release-quote",
+    "data": {
+      "booking_id": "library-r01"
+    },
+    "expect": {
+      "status": "released"
+    }
+  },
+  {
+    "action": "publish-capacity",
+    "data": {
+      "offer_id": "cedar-boxes",
+      "served_on": "2026-12-23",
+      "revision": 2,
+      "total": 90,
+      "blocked": true
+    },
+    "expect": {
+      "available": 0
+    }
+  },
+  {
+    "action": "recall-offers",
+    "data": {
+      "region": "harbor",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ]
+    },
+    "expect": {
+      "eligible_count": 0,
+      "excluded_counts": {
+        "fulfillment-blocked": 1
+      }
+    }
+  },
+  {
+    "action": "publish-capacity",
+    "data": {
+      "offer_id": "cedar-boxes",
+      "served_on": "2026-12-23",
+      "revision": 3,
+      "total": 90
+    },
+    "expect": {
+      "available": 90
+    }
+  },
+  {
+    "action": "publish-territory",
+    "data": {
+      "region": "harbor",
+      "revision": 2,
+      "districts": [
+        "civic"
+      ]
+    },
+    "expect": {
+      "revision": 2
+    }
+  },
+  {
+    "action": "recall-offers",
+    "data": {
+      "region": "harbor",
+      "district": "lake",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ]
+    },
+    "expect": {
+      "eligible_count": 0,
+      "excluded_counts": {
+        "unserved-district": 1
+      }
+    }
+  },
+  {
+    "action": "recall-offers",
+    "data": {
+      "region": "harbor",
+      "district": "civic",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ]
+    },
+    "expect": {
+      "eligible_count": 1
+    }
+  },
+  {
+    "action": "publish-offer",
+    "data": {
+      "offer_id": "cedar-boxes",
+      "revision": 2,
+      "supplier": "cedar",
+      "name": "Cedar training lunch",
+      "region": "harbor",
+      "districts": [
+        "civic"
+      ],
+      "diets": [
+        "vegan"
+      ],
+      "price_cents": 1800,
+      "delivery_cents": 900,
+      "minimum": 20,
+      "maximum": 125,
+      "notice_days": 2,
+      "start": "2026-12-01",
+      "end": "2026-12-31",
+      "active": false
+    },
+    "expect": {
+      "active": false
+    }
+  },
+  {
+    "action": "recall-offers",
+    "data": {
+      "region": "harbor",
+      "district": "civic",
+      "served_on": "2026-12-23",
+      "ordered_on": "2026-12-20",
+      "servings": 60,
+      "budget_cents": 120000,
+      "diets": [
+        "vegan"
+      ]
+    },
+    "expect": {
+      "eligible_count": 0,
+      "excluded_counts": {
+        "offer-inactive": 1
+      }
+    }
+  }
+]
